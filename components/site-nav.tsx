@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
+import { Logo } from "./logo"
 
 const links = [
   { label: "Solution", href: "#solution" },
@@ -18,7 +19,9 @@ export function SiteNav() {
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <a href="#top" className="flex items-center gap-2 font-mono text-sm font-semibold tracking-tight">
-          <span className="grid h-7 w-7 place-items-center rounded-md bg-accent text-accent-foreground">DE</span>
+          <span className="grid h-7 w-7 place-items-center rounded-md bg-accent text-accent-foreground">
+            <Logo className="h-4 w-4" />
+          </span>
           Drew Elias
         </a>
         <div className="hidden items-center gap-8 md:flex">

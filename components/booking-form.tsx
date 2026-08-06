@@ -1,16 +1,16 @@
 "use client"
 
-import { useState } from "react"
-import { ChevronDown, Check } from "lucide-react"
+import { useActionState } from "react"
+import { useFormStatus } from "react-dom"
+import { ChevronDown, Check, Loader2 } from "lucide-react"
 import { Reveal } from "./reveal"
+import { submitLead, type LeadState } from "@/app/actions/leads"
+
+const initialState: LeadState = { status: "idle" }
 
 export function BookingForm() {
-  const [submitted, setSubmitted] = useState(false)
-
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    setSubmitted(true)
-  }
+  const [state, formAction] = useActionState(submitLead, initialState)
+  const submitted = state.status === "success"
 
   return (
     <section id="booking" className="relative border-t border-border py-24">
@@ -39,7 +39,7 @@ export function BookingForm() {
             </div>
           ) : (
             <form
-              onSubmit={handleSubmit}
+              action={formAction}
               className="space-y-5 rounded-3xl border border-border bg-surface/50 p-8 sm:p-10"
             >
               <Field label="Name" htmlFor="name">
@@ -96,12 +96,13 @@ export function BookingForm() {
                 </div>
               </Field>
 
-              <button
-                type="submit"
-                className="mt-2 w-full rounded-full bg-accent px-6 py-3.5 text-base font-semibold text-accent-foreground transition-transform hover:scale-[1.02]"
-              >
-                Request My Live Demo
-              </button>
+              {state.status === "error" && state.message ? (
+                <p className="text-sm text-red-400" role="alert">
+                  {state.message}
+                </p>
+              ) : null}
+
+              <SubmitButton />
             </form>
           )}
         </Reveal>
@@ -127,6 +128,26 @@ export function BookingForm() {
         select.input option { background-color: var(--color-surface-2); color: var(--color-foreground); }
       `}</style>
     </section>
+  )
+}
+
+function SubmitButton() {
+  const { pending } = useFormStatus()
+  return (
+    <button
+      type="submit"
+      disabled={pending}
+      className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-base font-semibold text-accent-foreground transition-transform hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:scale-100"
+    >
+      {pending ? (
+        <>
+          <Loader2 className="h-4 w-4 animate-spin" />
+          Sending...
+        </>
+      ) : (
+        "Request My Live Demo"
+      )}
+    </button>
   )
 }
 
