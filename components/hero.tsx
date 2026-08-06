@@ -1,15 +1,17 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { motion, type Variants } from "framer-motion"
 import { ArrowRight, Zap } from "lucide-react"
 
-const container = {
+const ease = [0.21, 0.47, 0.32, 0.98] as const
+
+const container: Variants = {
   hidden: {},
   show: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
 }
-const item = {
+const item: Variants = {
   hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98] } },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
 }
 
 export function Hero() {
